@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- SQL XML created by WWW SQL Designer, https://github.com/ondras/wwwsqldesigner/ -->
+<!-- Active URL: https://sql.toad.cz/?keyword=online_library -->
+<sql>
+<datatypes db="mysql">
+    <group label="Numeric" color="rgb(238,238,170)">
+      <type label="Integer" length="0" sql="INTEGER" quote=""/>
+      <type label="REAL" length="0" sql="REAL" quote=""/>
+    </group>
+    <group label="Character" color="rgb(255,200,200)">
+      <type label="Text" length="0" sql="TEXT" quote="'"/>
+      <type label="Varchar" length="0" sql="VARCHAR(255)" quote="'"/>
+    </group>
+    <group label="Date &amp; Time" color="rgb(200,255,200)">
+      <type label="Datetime" length="0" sql="DATETIME" quote="'"/>
+    </group>
+    <group label="Boolean" color="rgb(200,200,255)">
+      <type label="Boolean" length="0" sql="BOOLEAN" quote=""/>
+    </group>
+  </datatypes><table x="647" y="313" name="temperatures">
+<row name="id" null="0" autoincrement="1">
+<datatype>INTEGER</datatype>
+</row>
+<row name="temperature" null="1" autoincrement="0">
+<datatype>REAL(50)</datatype>
+<default>NULL</default></row>
+<row name="date" null="1" autoincrement="0">
+<datatype>DATETIME</datatype>
+<default>NULL</default></row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+</table>
+</sql>
