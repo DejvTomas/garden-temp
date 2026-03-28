@@ -14,8 +14,9 @@ DROP TABLE IF EXISTS `temperatures`;
 		
 CREATE TABLE `temperatures` (
   `id` INTEGER NOT NULL AUTO_INCREMENT,
-  `temperature` REAL(50),
-  `date` DATETIME,
+  `placementId` INTEGER NULL DEFAULT NULL,
+  `temperature` REAL(50) NULL DEFAULT NULL,
+  `date` DATETIME NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 );
 
@@ -34,5 +35,5 @@ CREATE TABLE `temperatures` (
 -- Test Data
 -- ---
 
--- INSERT INTO `temperatures` (`id`,`temperature`,`date`) VALUES
--- ('','','');
+-- INSERT INTO `temperatures` (`id`,`placementId`,`temperature`,`date`) VALUES
+-- ('','','','');
