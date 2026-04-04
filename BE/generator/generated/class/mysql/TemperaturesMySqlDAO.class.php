@@ -3,7 +3,7 @@
  * Class that operate on table 'temperatures'. Database Mysql.
  *
  * @author: http://phpdao.com
- * @date: 2025-11-29 23:50
+ * @date: 2026-04-04 20:03
  */
 class TemperaturesMySqlDAO implements TemperaturesDAO{
 
@@ -57,10 +57,11 @@ class TemperaturesMySqlDAO implements TemperaturesDAO{
  	 * @param Temperature temperature
  	 */
 	public function insert($temperature){
-		$sql = 'INSERT INTO temperatures (temperature, date) VALUES (?, ?)';
+		$sql = 'INSERT INTO temperatures (placementId, temperature, date) VALUES (?, ?, ?)';
 		$sqlQuery = new SqlQuery($sql);
 		
-		$sqlQuery->setNumber($temperature->temperature);
+		$sqlQuery->setNumber($temperature->placementId);
+		$sqlQuery->set($temperature->temperature);
 		$sqlQuery->set($temperature->date);
 
 		$id = $this->executeInsert($sqlQuery);	
@@ -74,10 +75,11 @@ class TemperaturesMySqlDAO implements TemperaturesDAO{
  	 * @param Temperature temperature
  	 */
 	public function update($temperature){
-		$sql = 'UPDATE temperatures SET temperature = ?, date = ? WHERE id = ?';
+		$sql = 'UPDATE temperatures SET placementId = ?, temperature = ?, date = ? WHERE id = ?';
 		$sqlQuery = new SqlQuery($sql);
 		
-		$sqlQuery->setNumber($temperature->temperature);
+		$sqlQuery->setNumber($temperature->placementId);
+		$sqlQuery->set($temperature->temperature);
 		$sqlQuery->set($temperature->date);
 
 		$sqlQuery->setNumber($temperature->id);
@@ -103,10 +105,20 @@ class TemperaturesMySqlDAO implements TemperaturesDAO{
 			return $this->getList($sqlQuery);
 	}
 
+	public function queryByPlacementId($value, $single = false){
+		$sql = 'SELECT * FROM temperatures WHERE placementId = ?';
+		$sqlQuery = new SqlQuery($sql);
+		$sqlQuery->setNumber($value);
+		if ($single === true)
+			return $this->getRow($sqlQuery);
+		else
+		return $this->getList($sqlQuery);
+	}
+
 	public function queryByTemperature($value, $single = false){
 		$sql = 'SELECT * FROM temperatures WHERE temperature = ?';
 		$sqlQuery = new SqlQuery($sql);
-		$sqlQuery->setNumber($value);
+		$sqlQuery->set($value);
 		if ($single === true)
 			return $this->getRow($sqlQuery);
 		else
@@ -131,10 +143,17 @@ class TemperaturesMySqlDAO implements TemperaturesDAO{
 		return $this->executeUpdate($sqlQuery);
 	}
 
+	public function deleteByPlacementId($value){
+		$sql = 'DELETE FROM temperatures WHERE placementId = ?';
+		$sqlQuery = new SqlQuery($sql);
+		$sqlQuery->setNumber($value);
+		return $this->executeUpdate($sqlQuery);
+	}
+
 	public function deleteByTemperature($value){
 		$sql = 'DELETE FROM temperatures WHERE temperature = ?';
 		$sqlQuery = new SqlQuery($sql);
-		$sqlQuery->setNumber($value);
+		$sqlQuery->set($value);
 		return $this->executeUpdate($sqlQuery);
 	}
 
@@ -174,6 +193,7 @@ class TemperaturesMySqlDAO implements TemperaturesDAO{
 		$temperature = new Temperature();
 		
 		$temperature->id = $row['id'];
+		$temperature->placementId = $row['placementId'];
 		$temperature->temperature = $row['temperature'];
 		$temperature->date = $row['date'];
 

@@ -3,11 +3,12 @@
 	 * Object represents table 'temperatures'
 	 *
      	 * @author: http://phpdao.com
-     	 * @date: 2025-11-29 23:50	 
+     	 * @date: 2026-04-04 20:03	 
 	 */
 	class Temperature{
 		
 		var $id;
+		var $placementId;
 		var $temperature;
 		var $date;
 		

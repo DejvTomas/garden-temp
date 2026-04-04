@@ -3,7 +3,7 @@
  * Intreface DAO
  *
  * @author: http://phpdao.com
- * @date: 2025-11-29 23:50
+ * @date: 2026-04-04 20:03
  */
 interface TemperaturesDAO{
 
@@ -51,10 +51,14 @@ interface TemperaturesDAO{
 	 */
 	public function clean();
 
+	public function queryByPlacementId($value, $single);
+
 	public function queryByTemperature($value, $single);
 
 	public function queryByDate($value, $single);
 
+
+	public function deleteByPlacementId($value);
 
 	public function deleteByTemperature($value);
 
